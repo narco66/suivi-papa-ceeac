@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import des polices */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap');
+
+:root {
+    --ceeac-primary: #0C3483;
+    --ceeac-secondary: #163C99;
+    --ceeac-slate: #051F48;
+    --ceeac-surface: #F6F6F7;
+    --ceeac-text: #131C3F;
+    --ceeac-border: #D1D6E2;
+    --ceeac-status-normal: #2CB34A;
+    --ceeac-status-warning: #F1C400;
+    --ceeac-status-critical: #E63918;
+    --ceeac-focus: #1D69F4;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+}
+
+/* Styles de base */
+@layer base {
+    body {
+        font-family: 'Inter', 'Source Sans 3', sans-serif;
+        background: linear-gradient(180deg, var(--ceeac-primary), #0A2660);
+        color: var(--ceeac-text);
+        min-height: 100vh;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: 'Inter', sans-serif;
+        color: #ffffff;
+    }
+}
+
+/* Composants personnalisés */
+@layer components {
+    .sidebar-link {
+        @apply flex items-center px-4 py-3 text-white/90 hover:text-white hover:bg-ceeac-600 transition-colors duration-200 rounded-lg;
+    }
+
+    .sidebar-link-active {
+        @apply bg-ceeac-500 text-white;
+    }
+
+    .dashboard-card {
+        @apply shadow-[0_4px_20px_rgba(5,31,72,0.25)] rounded-lg;
+        background: var(--ceeac-secondary);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: var(--spacing-md);
+    }
+
+    .dashboard-card-light {
+        background: #ffffff;
+        border-color: var(--ceeac-border);
+        color: var(--ceeac-text);
+    }
+
+    .kpi-tile {
+        @apply flex items-center justify-between gap-4;
+        padding: var(--spacing-md);
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .kpi-value {
+        font-family: 'DM Sans', 'Inter', sans-serif;
+        font-size: clamp(32px, 2.5vw, 48px);
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .kpi-label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .status-normal {
+        background: var(--ceeac-status-normal);
+        color: #ffffff;
+    }
+
+    .status-warning {
+        background: var(--ceeac-status-warning);
+        color: var(--ceeac-slate);
+    }
+
+    .status-critical {
+        background: var(--ceeac-status-critical);
+        color: #ffffff;
+    }
+
+    .bold-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .alert-strip {
+        background: linear-gradient(90deg, var(--ceeac-primary), #0C488D);
+        border-radius: 8px;
+        padding: 12px 24px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .alert-strip button {
+        background: #1D69F4;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 20px;
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .focus-visible\:outline-ceeac:focus-visible {
+        outline: 2px solid var(--ceeac-focus);
+        outline-offset: 2px;
+    }
+
+    .card-footer {
+        margin-top: var(--spacing-md);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .map-panel {
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: var(--spacing-md);
+        min-height: 220px;
+    }
+}
